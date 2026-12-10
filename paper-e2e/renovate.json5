@@ -1,0 +1,37 @@
+{
+  // Keeps the E2E tooling of a repository current. A repository (with an `e2e/` folder created by
+  // `paper-e2e init`) depends on the tarball of a GitHub Release of okocraft/public-ops by URL, which
+  // the npm manager does not understand, so the URL is matched here.
+  // Note: this only changes the version in e2e/package.json. The lockfile (pnpm-lock.yaml) has to be
+  // refreshed with `pnpm install` in e2e/ before the pull request passes CI.
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'github>okocraft/renovate-config//base.renovate.json5'
+  ],
+  customManagers: [
+    {
+      customType: 'regex',
+      description: 'The @okocraft/paper-e2e tarball of a GitHub Release',
+      managerFilePatterns: [
+        '/(^|/)e2e/package\\.json$/'
+      ],
+      matchStrings: [
+        'releases/download/paper-e2e-v(?<currentValue>[^/"]+)/okocraft-paper-e2e-[^/"]+\\.tgz'
+      ],
+      datasourceTemplate: 'github-releases',
+      depNameTemplate: 'okocraft/public-ops',
+      extractVersionTemplate: '^paper-e2e-v(?<version>.+)$',
+      versioningTemplate: 'semver',
+      autoReplaceStringTemplate: 'releases/download/paper-e2e-v{{{newValue}}}/okocraft-paper-e2e-{{{newValue}}}.tgz'
+    }
+  ],
+  packageRules: [
+    {
+      description: 'The releases of paper-e2e are pre-releases while the major version is 0',
+      matchDepNames: [
+        'okocraft/public-ops'
+      ],
+      ignoreUnstable: false
+    }
+  ]
+}
