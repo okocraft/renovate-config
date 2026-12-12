@@ -17,6 +17,22 @@
       matchPackageNames: [
         '*'
       ]
+    },
+    {
+      // Temporarily paused due to HashiCorp security incident (HCSEC-2026-64).
+      // Remove these rules once HashiCorp confirms release integrity.
+      description: 'Pause Terraform provider updates (HCSEC-2026-64)',
+      matchDatasources: [
+        'terraform-provider'
+      ],
+      enabled: false
+    },
+    {
+      description: 'Pause Terraform CLI updates (HCSEC-2026-64)',
+      matchPackageNames: [
+        'hashicorp/terraform'
+      ],
+      enabled: false
     }
   ]
 }
