@@ -1,9 +1,8 @@
 {
-  // Keeps the E2E tooling of a repository current. A repository (with an `e2e/` folder created by
-  // `paper-e2e init`) depends on the tarball of a GitHub Release of okocraft/public-ops by URL, which
-  // the npm manager does not understand, so the URL is matched here.
-  // Note: this only changes the version in e2e/package.json. The lockfile (pnpm-lock.yaml) has to be
-  // refreshed with `pnpm install` in e2e/ before the pull request passes CI.
+  // Keeps the E2E tooling of a repository current. A repository installs nothing: `paperE2e` in
+  // e2e/e2e.config.json names the version of @okocraft/paper-e2e (a GitHub Release of
+  // okocraft/public-ops), and the shared E2E workflow downloads and verifies that release. There is no
+  // package.json and no lockfile to refresh, so the pull request is a one-line change.
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
     'github>okocraft/renovate-config//base.renovate.json5'
@@ -11,18 +10,17 @@
   customManagers: [
     {
       customType: 'regex',
-      description: 'The @okocraft/paper-e2e tarball of a GitHub Release',
+      description: 'The @okocraft/paper-e2e version of a repository',
       managerFilePatterns: [
-        '/(^|/)e2e/package\\.json$/'
+        '/(^|/)e2e/e2e\\.config\\.json$/'
       ],
       matchStrings: [
-        'releases/download/paper-e2e-v(?<currentValue>[^/"]+)/okocraft-paper-e2e-[^/"]+\\.tgz'
+        '"paperE2e"\\s*:\\s*"(?<currentValue>[^"]+)"'
       ],
       datasourceTemplate: 'github-releases',
       depNameTemplate: 'okocraft/public-ops',
       extractVersionTemplate: '^paper-e2e-v(?<version>.+)$',
-      versioningTemplate: 'semver',
-      autoReplaceStringTemplate: 'releases/download/paper-e2e-v{{{newValue}}}/okocraft-paper-e2e-{{{newValue}}}.tgz'
+      versioningTemplate: 'semver'
     }
   ],
   packageRules: [
