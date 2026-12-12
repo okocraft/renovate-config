@@ -25,11 +25,12 @@
   ],
   packageRules: [
     {
-      description: 'The releases of paper-e2e are pre-releases while the major version is 0',
+      description: 'The releases of paper-e2e are pre-releases while the major version is 0, and they are our own: no waiting period (the shared workflow verifies the build attestation)',
       matchDepNames: [
         'okocraft/public-ops'
       ],
-      ignoreUnstable: false
+      ignoreUnstable: false,
+      minimumReleaseAge: null
     }
   ]
 }
