@@ -1,0 +1,35 @@
+{
+  // Keeps the E2E tooling of a repository current. A repository installs nothing: `paperE2e` in
+  // e2e/e2e.config.json names the version of @okocraft/paper-e2e (a GitHub Release of
+  // okocraft/public-ops), and the shared E2E workflow downloads and verifies that release. There is no
+  // package.json and no lockfile to refresh, so the pull request is a one-line change.
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'github>okocraft/renovate-config//base.renovate.json5'
+  ],
+  customManagers: [
+    {
+      customType: 'regex',
+      description: 'The @okocraft/paper-e2e version of a repository',
+      managerFilePatterns: [
+        '/(^|/)e2e/e2e\\.config\\.json$/'
+      ],
+      matchStrings: [
+        '"paperE2e"\\s*:\\s*"(?<currentValue>[^"]+)"'
+      ],
+      datasourceTemplate: 'github-releases',
+      depNameTemplate: 'okocraft/public-ops',
+      extractVersionTemplate: '^paper-e2e-v(?<version>.+)$',
+      versioningTemplate: 'semver'
+    }
+  ],
+  packageRules: [
+    {
+      description: 'The releases of paper-e2e are pre-releases while the major version is 0',
+      matchDepNames: [
+        'okocraft/public-ops'
+      ],
+      ignoreUnstable: false
+    }
+  ]
+}
